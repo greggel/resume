@@ -28,33 +28,36 @@ export function PilotForm() {
     setStatus("done");
     setMessage(
       result.mode === "demo"
-        ? "Preview mode — use production host or email below for a real application."
-        : "Thanks — Greg will reply by email.",
+        ? "Preview mode — form logged locally. Use email fallback on production host."
+        : "Queued — check your inbox for a reply.",
     );
     e.currentTarget.reset();
   }
 
   return (
     <section className="section" id="pilot" aria-labelledby="pilot-title">
+      <p className="section__eyebrow">Limited slots</p>
       <h2 id="pilot-title" className="section__title">
-        Pilot application
+        Join the pilot
       </h2>
+      <p className="section__lead section__lead--tight">
+        Tell us who you are. We&apos;ll ping you if a spot opens.
+      </p>
       <form className="pilot-form panel" onSubmit={onSubmit} noValidate>
         <div className="pilot-form__grid">
           <label className="field">
-            <span>Name</span>
+            <span>Callsign (name)</span>
             <input name="name" type="text" required autoComplete="name" />
           </label>
           <label className="field">
-            <span>Email</span>
+            <span>Comms (email)</span>
             <input name="email" type="email" required autoComplete="email" />
           </label>
         </div>
         <label className="consent">
           <input name="consent" type="checkbox" required />
           <span>
-            Planning pilot only — not a background check or investigative service.
-            I consent to contact for pilot review.
+            I understand this is a planning pilot, not legal advice or a consumer report. OK to contact me about the pilot.
           </span>
         </label>
         <div className="pilot-form__actions">
@@ -63,10 +66,13 @@ export function PilotForm() {
             className="btn btn--primary"
             disabled={status === "submitting"}
           >
-            {status === "submitting" ? "Sending…" : "Apply"}
+            {status === "submitting" ? "Transmitting…" : "Apply for pilot spot"}
           </button>
-          <a className="pilot-form__mailto" href="mailto:greggel@greggelman.com?subject=Security%20planning%20pilot">
-            Or email Greg
+          <a
+            className="pilot-form__mailto"
+            href="mailto:greggel@greggelman.com?subject=COVER%20pilot%20application"
+          >
+            Email instead
           </a>
         </div>
         {message && (
@@ -92,18 +98,25 @@ export function PilotForm() {
           display: flex;
           flex-direction: column;
           gap: 0.35rem;
-          font-size: 0.9rem;
+          font-size: 0.85rem;
         }
         .field span {
-          color: var(--text-muted);
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-dim);
         }
         .field input {
           padding: 0.65rem 0.75rem;
-          border-radius: 8px;
+          border-radius: 6px;
           border: 1px solid var(--border);
           background: var(--bg-deep);
           color: var(--text-primary);
           font: inherit;
+        }
+        .field input:focus {
+          border-color: var(--border-glow);
         }
         .consent {
           display: grid;
@@ -111,7 +124,7 @@ export function PilotForm() {
           gap: 0.65rem;
           align-items: start;
           margin: 1rem 0;
-          font-size: 0.8rem;
+          font-size: 0.75rem;
           color: var(--text-muted);
         }
         .consent input {
@@ -124,18 +137,20 @@ export function PilotForm() {
           gap: 1rem;
         }
         .pilot-form__mailto {
-          font-size: 0.85rem;
-          color: var(--text-muted);
+          font-size: 0.8rem;
+          font-family: var(--font-mono);
+          color: var(--text-dim);
         }
         .pilot-form__status {
           margin-top: 0.75rem;
-          font-size: 0.88rem;
+          font-size: 0.85rem;
+          font-family: var(--font-mono);
         }
         .pilot-form__status--done {
-          color: var(--accent-cool);
+          color: var(--accent-cyan);
         }
         .pilot-form__status--error {
-          color: #c98a8a;
+          color: var(--accent-magenta);
         }
       `}</style>
     </section>

@@ -6,12 +6,12 @@ export function SampleReport() {
 
   return (
     <section
-      className="section"
+      className="section section--tight"
       id="sample-report"
       aria-labelledby="sample-title"
     >
       <h2 id="sample-title" className="section__title">
-        Sample plan (fictional)
+        Sample loot (fictional)
       </h2>
       <div className="sample-actions">
         <button
@@ -19,7 +19,7 @@ export function SampleReport() {
           className="btn btn--primary"
           onClick={() => setOpen(true)}
         >
-          View in page
+          Open in HUD
         </button>
         <a
           href={printUrl}
@@ -27,7 +27,7 @@ export function SampleReport() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Print / save as PDF
+          Export PDF
         </a>
       </div>
 
@@ -41,7 +41,7 @@ export function SampleReport() {
           <div className="report-modal__backdrop" onClick={() => setOpen(false)} />
           <article className="report-modal__panel">
             <header className="report-modal__header">
-              <h3 id="report-dialog-title">The Chen Family — Security Plan (fictional)</h3>
+              <h3 id="report-dialog-title">Chen household — plan excerpt (fictional)</h3>
               <button
                 type="button"
                 className="report-modal__close"
@@ -62,7 +62,7 @@ export function SampleReport() {
           display: flex;
           flex-wrap: wrap;
           gap: 0.75rem;
-          margin-bottom: 1rem;
+          margin-bottom: 0.5rem;
         }
         .report-modal {
           position: fixed;
@@ -76,43 +76,44 @@ export function SampleReport() {
         .report-modal__backdrop {
           position: absolute;
           inset: 0;
-          background: rgba(0, 0, 0, 0.72);
+          background: rgba(0, 0, 0, 0.82);
         }
         .report-modal__panel {
           position: relative;
           max-width: 42rem;
           max-height: 85vh;
           overflow: auto;
-          background: #f7f5f0;
-          color: #1a1a1a;
+          background: #0e1218;
+          color: #e4eef8;
+          border: 1px solid var(--border-glow);
           border-radius: var(--radius);
-          box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+          box-shadow: 0 0 60px rgba(62, 232, 200, 0.12);
         }
         .report-modal__header {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
           gap: 1rem;
-          padding: 1.25rem 1.5rem;
-          border-bottom: 1px solid #ddd;
+          padding: 1.15rem 1.35rem;
+          border-bottom: 1px solid var(--border);
           position: sticky;
           top: 0;
-          background: #f7f5f0;
+          background: #0e1218;
         }
         .report-modal__header h3 {
           margin: 0;
-          font-size: 1.15rem;
+          font-size: 1rem;
         }
         .report-modal__close {
           border: none;
           background: transparent;
           font-size: 1.5rem;
           line-height: 1;
-          color: #666;
+          color: var(--text-muted);
         }
         .report-modal__body {
-          padding: 1.25rem 1.5rem 2rem;
-          font-size: 0.92rem;
+          padding: 1.15rem 1.35rem 2rem;
+          font-size: 0.88rem;
           line-height: 1.55;
         }
       `}</style>
@@ -124,17 +125,16 @@ function ReportBody() {
   return (
     <>
       <p className="report-meta">
-        <strong>Prepared for:</strong> Alex &amp; Jordan Chen · <strong>Date:</strong>{" "}
-        November 2026 (sample) · <strong>Classification:</strong> Confidential /
-        household use only
+        <strong>Household:</strong> Alex &amp; Jordan Chen · <strong>Stamp:</strong> Nov 2026
+        (demo) · <strong>Clearance:</strong> household eyes only
       </p>
-      <h4>1. Exposure inventory (summary)</h4>
+      <h4>1. Asset map (abridged)</h4>
       <table className="report-table">
         <thead>
           <tr>
             <th>Asset</th>
             <th>Owner</th>
-            <th>Recovery status</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
@@ -155,75 +155,66 @@ function ReportBody() {
           </tr>
         </tbody>
       </table>
-      <h4>2. Public-source findings (planning notes)</h4>
+      <h4>2. Public-surface notes</h4>
       <ul>
-        <li>
-          Property record aggregator listed prior address — discussed opt-out with
-          county site (client action item).
-        </li>
-        <li>
-          Professional bio repeats maiden name — aligned with social visibility
-          preference.
-        </li>
-        <li>
-          No employment or tenant screening performed; findings are not consumer
-          reports.
-        </li>
+        <li>Aggregator showed old address — opt-out filed (client action).</li>
+        <li>Pro bio still lists maiden name — visibility choice documented.</li>
+        <li>Not for employment, housing, or credit use.</li>
       </ul>
-      <h4>3. Hardening checklist</h4>
+      <h4>3. Checklist</h4>
       <ul className="checklist">
-        <li>Enable port-out PIN on all mobile lines — <em>done</em></li>
-        <li>Move password manager emergency kit to fire-safe + trusted contact</li>
-        <li>Register for IRS IP PIN (Alex) — appointment on calendar</li>
+        <li>Port-out PIN on all lines — done</li>
+        <li>PM emergency kit → fire-safe + trusted contact</li>
+        <li>IRS IP PIN (Alex) — on calendar</li>
       </ul>
-      <h4>4. Family playbook — voice scam code word</h4>
+      <h4>4. Voice-scam code phrase</h4>
       <p>
-        <strong>Family code phrase:</strong> &ldquo;<span className="redact">silver map</span>&rdquo;
-        — if anyone calls claiming an emergency, verify with this phrase before
-        wiring money or sharing codes. Rotate annually at review.
+        Family phrase: &ldquo;<span className="redact">silver map</span>&rdquo; — verify on
+        any &ldquo;emergency&rdquo; call before moving money. Rotate at annual review.
       </p>
-      <h4>5. Incident card (wallet strip)</h4>
+      <h4>5. Incident strip</h4>
       <div className="incident-card">
         <p>
-          <strong>If fraud suspected:</strong> 1) Call bank main line (not callback
-          # from message) 2) Freeze credit at three bureaus 3) Document timeline 4)
-          Contact Greg&apos;s planning line within 24h for playbook step 2
+          Fraud ping? Bank main line (not callback #) → freeze credit → log timeline → run
+          playbook step 2 within 24h.
         </p>
       </div>
       <style>{`
         .report-meta {
-          font-size: 0.85rem;
-          color: #444;
+          font-size: 0.8rem;
+          color: var(--text-muted);
         }
         h4 {
-          margin: 1.25rem 0 0.5rem;
-          font-family: var(--font-serif);
+          margin: 1.15rem 0 0.45rem;
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          color: var(--accent-cyan);
         }
         .report-table {
           width: 100%;
           border-collapse: collapse;
-          font-size: 0.85rem;
+          font-size: 0.82rem;
         }
         .report-table th,
         .report-table td {
-          border: 1px solid #ccc;
-          padding: 0.4rem 0.5rem;
+          border: 1px solid var(--border);
+          padding: 0.35rem 0.5rem;
           text-align: left;
         }
         .checklist {
           padding-left: 1.2rem;
         }
         .redact {
-          background: #333;
-          color: #333;
+          background: var(--text-dim);
+          color: var(--text-dim);
           padding: 0 0.35rem;
           border-radius: 2px;
         }
         .incident-card {
-          border: 2px solid #1a1a1a;
-          padding: 0.75rem;
+          border: 1px solid var(--accent-amber);
+          padding: 0.65rem;
           margin-top: 0.5rem;
-          font-size: 0.85rem;
+          font-size: 0.82rem;
         }
       `}</style>
     </>

@@ -1,19 +1,21 @@
 :root {
-  --bg-deep: #0a0c10;
-  --bg-panel: #12161f;
-  --bg-elevated: #1a2030;
-  --text-primary: #e8e4dc;
-  --text-muted: #9a9488;
-  --accent-warm: #c4a574;
-  --accent-cool: #6b8cae;
-  --accent-soft: #3d4f63;
-  --border: rgba(196, 165, 116, 0.15);
-  --focus-ring: #c4a574;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
-  --radius: 12px;
-  --max-width: 1120px;
+  --bg-deep: #050608;
+  --bg-panel: #0c1018;
+  --bg-elevated: #121a28;
+  --text-primary: #e4eef8;
+  --text-muted: #8a9bb0;
+  --text-dim: #5a6a7a;
+  --accent-cyan: #3ee8c8;
+  --accent-magenta: #ff4da6;
+  --accent-amber: #ffc14d;
+  --accent-green: #4dff88;
+  --border: rgba(62, 232, 200, 0.12);
+  --border-glow: rgba(62, 232, 200, 0.35);
+  --focus-ring: var(--accent-cyan);
+  --font-display: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+  --radius: 8px;
+  --max-width: 1040px;
 }
 
 *,
@@ -29,31 +31,53 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--text-primary);
   background: var(--bg-deep);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(107, 140, 174, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(196, 165, 116, 0.06), transparent);
+    linear-gradient(rgba(62, 232, 200, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62, 232, 200, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 45% at 50% -15%, rgba(62, 232, 200, 0.08), transparent),
+    radial-gradient(ellipse 50% 30% at 100% 80%, rgba(255, 77, 166, 0.06), transparent);
+  background-size: 48px 48px, 48px 48px, auto, auto;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  opacity: 0.35;
+  z-index: 9999;
 }
 
 #root {
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.25;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-transform: none;
 }
 
 a {
-  color: var(--accent-warm);
+  color: var(--accent-cyan);
   text-underline-offset: 3px;
 }
 
@@ -86,6 +110,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  body::after {
+    display: none;
   }
   *,
   *::before,

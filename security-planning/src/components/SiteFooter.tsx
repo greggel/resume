@@ -1,26 +1,23 @@
+import { LegalFootnotes } from "./LegalFootnotes";
+
 export function SiteFooter() {
-  const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
-      <p>© {year} Greg Gelman · Planning material only</p>
-      <p className="site-footer__links">
-        <a href="/me/">Personal card / resume</a>
-        <span aria-hidden> · </span>
-        <a href="https://resume.greggelman.com/">resume.greggelman.com</a>
-      </p>
+      <p className="site-footer__tag">COVER · planning material only · pilot preview</p>
+      <LegalFootnotes />
       <style>{`
         .site-footer {
           border-top: 1px solid var(--border);
           padding: 1.5rem 1.25rem 2.5rem;
-          font-size: 0.8rem;
-          color: var(--text-muted);
+          font-size: 0.75rem;
+          color: var(--text-dim);
           text-align: center;
         }
-        .site-footer p {
-          margin: 0.25rem 0;
-        }
-        .site-footer__links a {
-          color: var(--text-muted);
+        .site-footer__tag {
+          margin: 0;
+          font-family: var(--font-mono);
+          letter-spacing: 0.06em;
+          font-size: 0.68rem;
         }
       `}</style>
     </footer>
