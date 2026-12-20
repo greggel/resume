@@ -2,12 +2,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a href="https://greggelman.com/" className="site-header__brand">
+        <a href="#" className="site-header__brand">
           Greg Gelman
         </a>
         <nav className="site-header__nav" aria-label="Primary">
+          <a href="/me/">Resume</a>
           <a href="#offerings">Offerings</a>
-          <a href="#sample-report">Sample report</a>
           <a href="#pilot">Pilot</a>
         </nav>
       </div>
@@ -37,8 +37,8 @@ export function SiteHeader() {
         }
         .site-header__nav {
           display: flex;
-          gap: 1.25rem;
-          font-size: 0.9rem;
+          gap: 1rem;
+          font-size: 0.88rem;
         }
         .site-header__nav a {
           color: var(--text-muted);

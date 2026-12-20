@@ -6,7 +6,6 @@ export function PilotForm() {
     "idle",
   );
   const [message, setMessage] = useState("");
-  const [referenceId, setReferenceId] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,8 +16,8 @@ export function PilotForm() {
     const result = await submitPilotApplication({
       name: String(fd.get("name") ?? "").trim(),
       email: String(fd.get("email") ?? "").trim(),
-      householdSize: String(fd.get("householdSize") ?? ""),
-      prompted: String(fd.get("prompted") ?? "").trim(),
+      householdSize: String(fd.get("householdSize") ?? "unknown"),
+      prompted: "",
       consent,
     });
     if (!result.ok) {
@@ -26,84 +25,56 @@ export function PilotForm() {
       setMessage(result.error);
       return;
     }
-    setReferenceId(result.id);
     setStatus("done");
-    if (result.mode === "demo") {
-      setMessage(
-        "Thanks — demo mode recorded your interest locally for preview. Production stores submissions for Greg's review.",
-      );
-    } else {
-      setMessage(
-        "Thank you. Greg will review your application and reply by email.",
-      );
-    }
+    setMessage(
+      result.mode === "demo"
+        ? "Preview mode — use production host or email below for a real application."
+        : "Thanks — Greg will reply by email.",
+    );
     e.currentTarget.reset();
   }
 
   return (
     <section className="section" id="pilot" aria-labelledby="pilot-title">
-      <p className="section__eyebrow">Limited pilot</p>
       <h2 id="pilot-title" className="section__title">
-        Apply for a pilot spot
+        Pilot application
       </h2>
-      <p className="section__lead">
-        A small number of households will shape the deliverable. Tell us a little
-        about your situation — no payment on this form.
-      </p>
       <form className="pilot-form panel" onSubmit={onSubmit} noValidate>
         <div className="pilot-form__grid">
           <label className="field">
-            <span>Full name</span>
+            <span>Name</span>
             <input name="name" type="text" required autoComplete="name" />
           </label>
           <label className="field">
             <span>Email</span>
             <input name="email" type="email" required autoComplete="email" />
           </label>
-          <label className="field">
-            <span>Household size</span>
-            <select name="householdSize" required defaultValue="">
-              <option value="" disabled>
-                Select…
-              </option>
-              <option value="1">Just me</option>
-              <option value="2">2 people</option>
-              <option value="3-4">3–4 people</option>
-              <option value="5+">5 or more</option>
-            </select>
-          </label>
         </div>
-        <label className="field field--full">
-          <span>What prompted you to look into this now?</span>
-          <textarea
-            name="prompted"
-            rows={4}
-            required
-            placeholder="Optional context helps us prioritize pilot fit — scams in the news, aging parents, recent account issues, etc."
-          />
-        </label>
         <label className="consent">
           <input name="consent" type="checkbox" required />
           <span>
-            I understand this is a planning consultation pilot, not a background
-            check, credit report, or investigative service. I consent to Greg
-            Gelman storing my answers for pilot review and contacting me by email.
+            Planning pilot only — not a background check or investigative service.
+            I consent to contact for pilot review.
           </span>
         </label>
-        <button
-          type="submit"
-          className="btn btn--primary"
-          disabled={status === "submitting"}
-        >
-          {status === "submitting" ? "Submitting…" : "Submit application"}
-        </button>
+        <div className="pilot-form__actions">
+          <button
+            type="submit"
+            className="btn btn--primary"
+            disabled={status === "submitting"}
+          >
+            {status === "submitting" ? "Sending…" : "Apply"}
+          </button>
+          <a className="pilot-form__mailto" href="mailto:greggel@greggelman.com?subject=Security%20planning%20pilot">
+            Or email Greg
+          </a>
+        </div>
         {message && (
           <p
             className={`pilot-form__status pilot-form__status--${status}`}
             role="status"
           >
             {message}
-            {referenceId && status === "done" ? ` Reference: ${referenceId}` : null}
           </p>
         )}
       </form>
@@ -112,7 +83,7 @@ export function PilotForm() {
           display: grid;
           gap: 1rem;
         }
-        @media (min-width: 640px) {
+        @media (min-width: 480px) {
           .pilot-form__grid {
             grid-template-columns: 1fr 1fr;
           }
@@ -123,15 +94,10 @@ export function PilotForm() {
           gap: 0.35rem;
           font-size: 0.9rem;
         }
-        .field--full {
-          margin-top: 1rem;
-        }
         .field span {
           color: var(--text-muted);
         }
-        .field input,
-        .field select,
-        .field textarea {
+        .field input {
           padding: 0.65rem 0.75rem;
           border-radius: 8px;
           border: 1px solid var(--border);
@@ -144,16 +110,26 @@ export function PilotForm() {
           grid-template-columns: auto 1fr;
           gap: 0.65rem;
           align-items: start;
-          margin: 1.25rem 0;
-          font-size: 0.85rem;
+          margin: 1rem 0;
+          font-size: 0.8rem;
           color: var(--text-muted);
         }
         .consent input {
-          margin-top: 0.25rem;
+          margin-top: 0.2rem;
+        }
+        .pilot-form__actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 1rem;
+        }
+        .pilot-form__mailto {
+          font-size: 0.85rem;
+          color: var(--text-muted);
         }
         .pilot-form__status {
-          margin-top: 1rem;
-          font-size: 0.9rem;
+          margin-top: 0.75rem;
+          font-size: 0.88rem;
         }
         .pilot-form__status--done {
           color: var(--accent-cool);

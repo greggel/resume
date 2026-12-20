@@ -4,8 +4,15 @@ compatibility_date = "2025-01-01"
 workers_dev = false
 
 [[routes]]
-pattern = "plan.greggelman.com/*"
+pattern = "greggelman.com/*"
 zone_name = "greggelman.com"
+
+[[routes]]
+pattern = "www.greggelman.com/*"
+zone_name = "greggelman.com"
+
+# Optional: keep plan.* as alias (same worker; add route in dashboard if needed)
+# pattern = "plan.greggelman.com/*"
 
 [assets]
 directory = "./dist"

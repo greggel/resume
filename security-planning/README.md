@@ -1,24 +1,51 @@
 # Identity security planning — coming-soon preview
 
-Customer-facing preview for Greg Gelman’s **household identity security planning** service (financial-planner-style engagement). Fictional sample data only.
+Household identity security planning preview (fictional sample data only).
 
-## URL choice: subdomain vs path
+## Primary URL: apex `greggelman.com`
 
-| Option | URL | Verdict |
-|--------|-----|---------|
-| **Subdomain (recommended)** | `https://plan.greggelman.com` | **Ship here.** Cloudflare Worker serves the SPA + `POST /api/pilot` on one hostname. Avoids tightening apex CSP (`greggelman.com` personal card sets `form-action 'none'`). New DNS CNAME + Worker route only — no change to resume tunnel static origin. |
-| Path on apex | `https://greggelman.com/plan/` | Possible by copying `dist/` to the personal-card static host and pointing API at `plan.greggelman.com` (CORS enabled). Requires a link on the live Vite personal card (source not in this repo) and CSP updates if forms post to apex. |
+| Host | Role |
+|------|------|
+| **`https://greggelman.com`** | **Primary** — Cloudflare Worker serves this SPA + `POST /api/pilot` on the same origin (after deploy). |
+| **`/me`** | Redirect to **`https://resume.greggelman.com`** — keeps the live personal card / resume (tunnel `1a6ba5d9-…`) without deleting it. |
+| `resume.greggelman.com` | Existing static personal card on homelab tunnel (unchanged). |
 
-**Live production today (Dec 2026):** `greggelman.com` and `resume.greggelman.com` hit Cloudflare tunnel `1a6ba5d9-…` (homelab). The apex serves a **static Vite “personal card”** (not the legacy Laravel `welcome.blade.php` in this repo). This preview is designed to deploy via **Workers** on `plan.greggelman.com`.
+Greg asked for the **security planning page at apex**, not `plan.greggelman.com` as the main experience. Optional alias: add a Worker route for `plan.greggelman.com` → same script.
 
-**Resume link:** Legacy Laravel resume in this repo includes a footer link to the preview. Update the **production personal card** SPA to link to `https://plan.greggelman.com` when you deploy.
+### Replacing tunnel apex
+
+Today apex hits the resume Cloudflare tunnel (static Vite personal card). To go live on apex with this preview:
+
+1. Deploy this Worker with routes on `greggelman.com` and `www` (see `wrangler.toml`).
+2. In Cloudflare, ensure **Worker routes take precedence** over the tunnel public hostname for apex (remove or repoint the tunnel’s `greggelman.com` ingress so apex is Worker-only).
+3. Personal card stays on **`resume.greggelman.com`** and via **`/me`** redirect.
+
+### Static-only fallback (no Worker on apex yet)
+
+Sync `dist/` to the tunnel static root (same host as today’s personal card) if you need a quick homelab swap:
+
+```bash
+cd security-planning
+npm ci && npm run build
+# copy dist/* to personal-card static root on CT105
+```
+
+- **Form:** use the **mailto** link on the page, or point `VITE_PILOT_API_URL=https://plan.greggelman.com` at a Worker deployed only on a subdomain for API.
+- Grok Build **publish-app** preview uses **demo form mode** (no Worker) — no DNS/wrangler required to review design.
+
+## Preview on Grok Build (Greg — no DNS)
+
+```bash
+cd security-planning && npm ci && npm run build
+```
+
+Then `publish-app` on this folder (after commit/push). Open the app from the **Publish** pill in chat; pick **public** or **team** when confirming. Form submits in demo mode; mailto works.
 
 ## Stack
 
-- **Frontend:** Vite + React (`src/`)
-- **API + static host:** Cloudflare Worker (`worker/src/index.ts`, `wrangler.toml`)
-- **Persistence:** Workers KV namespace `PILOT_SUBMISSIONS`
-- **Notify:** Mailgun HTTP API (same pattern as historic `RegisterController` → `gelmangreg@gmail.com`)
+- Vite + React (`src/`)
+- Cloudflare Worker (`worker/src/index.ts`) — static assets + pilot API
+- KV `PILOT_SUBMISSIONS`, Mailgun notify (wrangler secrets)
 
 ## Local development
 
@@ -28,64 +55,37 @@ npm install
 npm run dev
 ```
 
-Worker (separate terminal, after `npm run build`):
+Worker (after `npm run build`):
 
 ```bash
 npx wrangler dev
 ```
 
-## Production deploy (Greg)
+## Production deploy (Worker on apex)
 
-1. **KV:** Create a KV namespace in Cloudflare → update `id` / `preview_id` in `wrangler.toml`.
-2. **Secrets** (wrangler, never in git):
-   - `MAILGUN_API_KEY`
-   - `MAILGUN_DOMAIN` (sending domain Greg already uses for outbound, e.g. `greggelman.com`)
-   - `NOTIFY_EMAIL` (optional; default `gelmangreg@gmail.com`)
-3. **Build + deploy Worker:**
+1. **KV:** Create namespace → set `id` / `preview_id` in `wrangler.toml`.
+2. **Secrets:** `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, optional `NOTIFY_EMAIL`.
+3. **Build + deploy:**
    ```bash
-   cd security-planning
    npm ci
    npm run worker:deploy
    ```
-4. **DNS:** CNAME `plan` → zone proxied (Worker route in `wrangler.toml` handles hostname).
-5. **Personal card:** Add nav link “Security planning” → `https://plan.greggelman.com`.
-6. **Guardian:** New public hostname + Mailgun send volume; forward deploy note to Guardian review.
+4. **DNS / tunnel:** Point apex at Worker; keep personal card on `resume.greggelman.com`.
+5. **Guardian:** Apex Worker + KV (PII) + Mailgun.
 
-### Path fallback (no Worker UI)
+## Pilot form
 
-Sync `dist/` to the resume static root under `/plan/` on CT105 and keep API on `plan.greggelman.com`.
+- **Production (Worker):** `POST /api/pilot` on same host as the SPA.
+- **Preview / static apex:** mailto `greggel@greggelman.com` or API on subdomain via `VITE_PILOT_API_URL`.
 
-Build for path hosting:
+## Legal (keep in copy)
 
-```bash
-VITE_BASE_PATH=/plan/ VITE_PILOT_API_URL=https://plan.greggelman.com npm run build
-```
-
-## Pilot form pipeline
-
-1. Browser `POST /api/pilot` with JSON: name, email, householdSize, prompted, consent.
-2. Worker validates, writes JSON blob to KV key `pilot-<uuid>`.
-3. Worker sends plaintext notification email to Greg via Mailgun.
-4. Greg lists KV in dashboard or a future admin script (not included in preview).
-
-## Sample report
-
-- In-page modal (React)
-- Print/PDF: `public/sample-report.html` (fictional Chen family)
-
-## Legal copy risks flagged (review before wide marketing)
-
-| Risk | Notes |
-|------|--------|
-| **Texas unlicensed PI** | Offering “exposure checks” or “monitoring” can resemble PI activity if marketed as locating persons, surveilling subjects, or serving process. Copy stresses **consented planning**, **no covert work**, **no PI license claimed**. |
-| **FCRA / consumer reports** | Public-source exposure check must **not** be used for employment, housing, credit, or insurance decisions. Explicit disclaimers included; do not sell “background check” language. |
-| **Data broker / credit adjacent** | Listing removals or breach data can trigger state privacy/FCRA questions if outputs are used as eligibility inputs. Keep deliverables as **planning documents** with client actions. |
-| **Implied guarantee** | “Before something goes wrong” is marketing; trust section states **no outcome guarantee**. |
+- Not licensed PI / not consumer reporting / not background check language.
+- Exposure check: public sources, planning only — not employment/housing/credit.
+- No outcome guarantee.
 
 ## Needs from Greg
 
-- Confirm **plan.greggelman.com** DNS + Guardian OK for new public hostname
-- Create KV namespace + paste id into `wrangler.toml`
-- Set Mailgun wrangler secrets (VW Homelab Mailgun key — do not commit)
-- Link from live personal card SPA
-- Optional: attorney review of pilot engagement letter (not in this PR)
+- Confirm apex Worker + tunnel cutover with Guardian
+- KV id + Mailgun secrets
+- Optional: attorney review before wide marketing

@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const LINES: { text: string; delay: number }[] = [
-  { text: "► Household planning session — fictional preview", delay: 0 },
-  { text: "  Mapping: 4 adults · 2 shared devices · 1 aging parent line", delay: 400 },
-  { text: "  ✓ Recovery contacts documented (paper + encrypted backup)", delay: 900 },
-  { text: "  ✓ Public listings: 2 profiles flagged for household review", delay: 1400 },
-  { text: "  → Hardening: carrier PIN, bank callback phrase, scam code word", delay: 2000 },
-  { text: "  → Annual review scheduled · next window: March 2027", delay: 2600 },
-  { text: "", delay: 3000 },
-  { text: "  Ready to start your plan? Apply for a pilot spot below.", delay: 3200 },
+  { text: "► Planning session (fictional)", delay: 0 },
+  { text: "  ✓ Recovery contacts documented", delay: 500 },
+  { text: "  ✓ 2 public profiles flagged for review", delay: 1000 },
+  { text: "  → Carrier PIN · bank phrase · family code word", delay: 1600 },
+  { text: "  → Annual review: March 2027", delay: 2200 },
 ];
 
 export function TerminalTeaser() {
@@ -52,21 +49,24 @@ export function TerminalTeaser() {
       className="section section--tight"
       aria-labelledby="terminal-title"
     >
-      <p className="section__eyebrow">Session preview</p>
-      <h2 id="terminal-title" className="section__title">
-        What planning output feels like
+      <h2 id="terminal-title" className="section__title section__title--sm">
+        Session output
       </h2>
-      <div className="terminal panel" role="img" aria-label="Animated fictional planning session output">
+      <div
+        className="terminal panel"
+        role="img"
+        aria-label="Fictional planning session output"
+      >
         <div className="terminal__chrome">
           <span />
           <span />
           <span />
-          <span className="terminal__label">planning-session.log</span>
+          <span className="terminal__label">session.log</span>
         </div>
         <pre className="terminal__body">
           {LINES.slice(0, visibleCount).map((line, i) => (
             <div key={i} className="terminal__line">
-              {line.text || "\u00A0"}
+              {line.text}
             </div>
           ))}
           {started && visibleCount < LINES.length && (
@@ -77,12 +77,15 @@ export function TerminalTeaser() {
         </pre>
       </div>
       <style>{`
+        .section__title--sm {
+          font-size: 1.25rem;
+        }
         .terminal {
           padding: 0;
           overflow: hidden;
           font-family: var(--font-mono);
           font-size: 0.82rem;
-          line-height: 1.55;
+          line-height: 1.5;
         }
         .terminal__chrome {
           display: flex;
@@ -98,7 +101,6 @@ export function TerminalTeaser() {
           width: 10px;
           height: 10px;
           border-radius: 50%;
-          background: var(--accent-soft);
         }
         .terminal__chrome span:first-child {
           background: #8b5a5a;
@@ -116,9 +118,9 @@ export function TerminalTeaser() {
         }
         .terminal__body {
           margin: 0;
-          padding: 1.25rem 1rem 1.5rem;
+          padding: 1rem;
           color: #b8c4d4;
-          min-height: 12rem;
+          min-height: 8rem;
         }
         .terminal__line {
           opacity: 0;

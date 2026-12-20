@@ -10,14 +10,9 @@ export function SampleReport() {
       id="sample-report"
       aria-labelledby="sample-title"
     >
-      <p className="section__eyebrow">Deliverable sample</p>
       <h2 id="sample-title" className="section__title">
-        Redacted household security plan (fictional)
+        Sample plan (fictional)
       </h2>
-      <p className="section__lead">
-        The pilot produces a structured document your family can actually use —
-        not a generic checklist PDF.
-      </p>
       <div className="sample-actions">
         <button
           type="button"

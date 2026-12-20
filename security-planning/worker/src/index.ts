@@ -28,6 +28,10 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    if (url.pathname === "/me" || url.pathname === "/me/") {
+      return Response.redirect("https://resume.greggelman.com/", 302);
+    }
+
     if (url.pathname === "/api/pilot") {
       if (request.method === "OPTIONS") {
         return cors(new Response(null, { status: 204 }), request);
@@ -74,8 +78,8 @@ async function handlePilot(request: Request, env: Env): Promise<Response> {
   if (!householdSize) {
     return json({ ok: false, error: "Please select household size." }, 400);
   }
-  if (!prompted || prompted.length > MAX_PROMPTED) {
-    return json({ ok: false, error: "Please share what prompted you (briefly)." }, 400);
+  if (prompted.length > MAX_PROMPTED) {
+    return json({ ok: false, error: "Message too long." }, 400);
   }
   if (!consent) {
     return json({ ok: false, error: "Consent is required to apply." }, 400);

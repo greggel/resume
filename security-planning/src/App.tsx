@@ -34,9 +34,9 @@ export default function App() {
         <Offerings />
         <TerminalTeaser />
         <SampleReport />
-        <PilotForm />
-        <TrustSection />
         <PricingHypothesis />
+        <TrustSection />
+        <PilotForm />
       </main>
       <SiteFooter />
     </>
