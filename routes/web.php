@@ -39,5 +39,13 @@ Route::get('/hits', 'hitViews@ipHits');
 
 Route::get('/strangers', 'StrangerController@index');
 
+Route::get('/plan', function () {
+	return redirect('https://plan.greggelman.com', 302);
+});
+
+Route::get('/security', function () {
+	return redirect('https://plan.greggelman.com', 302);
+});
+
 
 

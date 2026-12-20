@@ -846,6 +846,7 @@
                 <h3 class="footerLeft">
                   <font color="white">
                     <input type="button" value="Github" text="GitHub" autofocus onclick="window.location.href='https://github.com/greggel'">
+                    <input type="button" value="Security planning (pilot)" onclick="window.location.href='https://plan.greggelman.com'">
                   </font>
                 </h3>
             </footer>

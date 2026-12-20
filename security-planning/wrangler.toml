@@ -1,0 +1,22 @@
+name = "security-planning-preview"
+main = "worker/src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+[[routes]]
+pattern = "plan.greggelman.com/*"
+zone_name = "greggelman.com"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "PILOT_SUBMISSIONS"
+id = "00000000000000000000000000000000"
+preview_id = "00000000000000000000000000000000"
+
+# Set via `wrangler secret put` (never commit):
+# MAILGUN_API_KEY, MAILGUN_DOMAIN (e.g. greggelman.com or email.greggelman.com sending domain)
+# NOTIFY_EMAIL (optional; defaults to gelmangreg@gmail.com)

@@ -1,0 +1,118 @@
+.parallax-glow {
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  width: min(900px, 90vw);
+  height: 320px;
+  margin-left: min(-450px, -45vw);
+  background: radial-gradient(ellipse, rgba(107, 140, 174, 0.18), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.1s ease-out;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding: 4.5rem 1.25rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section--tight {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.section__eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-cool);
+  margin: 0 0 0.75rem;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  margin: 0 0 1rem;
+}
+
+.section__lead {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 42rem;
+  margin: 0 0 2rem;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.panel-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .panel-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .panel-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  color: var(--accent-warm);
+  border: 1px solid var(--border);
+}
+
+.badge--muted {
+  color: var(--text-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #b8956a, #c4a574);
+  color: #0f1218;
+}
+
+.btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn--secondary:hover {
+  background: var(--bg-elevated);
+}
