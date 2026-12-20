@@ -64,7 +64,6 @@ export function TerminalTeaser() {
           <span />
           <span />
           <span />
-          <span className="terminal__label">~/missions/chen_demo.sh</span>
         </div>
         <pre className="terminal__body">
           {LINES.slice(0, visibleCount).map((line, i) => (
@@ -114,11 +113,6 @@ export function TerminalTeaser() {
         }
         .terminal__chrome span:nth-child(3) {
           background: #28c840;
-        }
-        .terminal__label {
-          margin-left: auto;
-          color: var(--text-dim);
-          font-size: 0.68rem;
         }
         .terminal__body {
           margin: 0;

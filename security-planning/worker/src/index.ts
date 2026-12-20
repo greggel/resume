@@ -19,18 +19,13 @@ const MAX_EMAIL = 254;
 const MAX_PROMPTED = 2000;
 
 const ALLOWED_ORIGINS = new Set([
+  "https://cover.greggelman.com",
   "https://plan.greggelman.com",
-  "https://greggelman.com",
-  "https://www.greggelman.com",
 ]);
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-
-    if (url.pathname === "/me" || url.pathname === "/me/") {
-      return Response.redirect("https://resume.greggelman.com/", 302);
-    }
 
     if (url.pathname === "/api/pilot") {
       if (request.method === "OPTIONS") {

@@ -2,9 +2,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a href="#" className="site-header__brand">
+        <a href="#" className="site-header__brand" aria-label="COVER home">
           <span className="site-header__logo">COVER</span>
-          <span className="site-header__sub">security planning</span>
         </a>
         <nav className="site-header__nav" aria-label="Primary">
           <a href="#missions">Missions</a>
@@ -43,12 +42,6 @@ export function SiteHeader() {
           font-size: 1rem;
           letter-spacing: 0.15em;
           color: var(--accent-cyan);
-        }
-        .site-header__sub {
-          font-size: 0.68rem;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--text-dim);
         }
         .site-header__nav {
           display: flex;

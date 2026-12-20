@@ -19,11 +19,7 @@ function apiBase(): string | null {
     if (host === "localhost" || host === "127.0.0.1") {
       return "http://127.0.0.1:8787";
     }
-    if (
-      host === "greggelman.com" ||
-      host === "www.greggelman.com" ||
-      host === "plan.greggelman.com"
-    ) {
+    if (host === "cover.greggelman.com" || host === "plan.greggelman.com") {
       return window.location.origin;
     }
   }
