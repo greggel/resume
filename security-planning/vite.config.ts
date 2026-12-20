@@ -10,4 +10,13 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
   },
+  server: {
+    host: "127.0.0.1",
+    // trycloudflare + Grok Build live preview proxies send non-local Host headers
+    allowedHosts: true,
+  },
+  preview: {
+    host: "127.0.0.1",
+    allowedHosts: true,
+  },
 });
