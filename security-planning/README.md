@@ -2,6 +2,8 @@
 
 Household identity security planning preview (fictional sample data only).
 
+**Product docs:** [household-security-pillars.md](docs/household-security-pillars.md) · [free-exposure-teaser-spec.md](docs/free-exposure-teaser-spec.md) (canonical long-form in homelab Project store `docs/cover/`).
+
 ## Primary URL: `cover.greggelman.com`
 
 | Host | Role |
