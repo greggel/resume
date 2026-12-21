@@ -3,10 +3,10 @@ import { DemoDossier } from "./DemoDossier";
 export function Hero() {
   return (
     <section className="section hero" aria-labelledby="hero-title">
-      <h1 id="hero-title" className="hero__title glitch-text" data-text="Run your household like a heist crew.">
-        Run your household like a <span className="hero__accent">heist crew.</span>
+      <h1 id="hero-title" className="hero__title glitch-text" data-text="Run your household like a tight ship.">
+        Run your household like a <span className="hero__accent">tight ship.</span>
       </h1>
-      <p className="hero__sub">Identity ops · consent-first · you hold the keys.</p>
+      <p className="hero__sub">Identity security plan · like a nest egg, but for accounts &amp; recovery.</p>
       <a href="#pilot" className="btn btn--primary hero__cta">
         Roll pilot
       </a>

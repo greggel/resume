@@ -1,7 +1,7 @@
 const missions = [
-  { id: "plan", level: "01", title: "Security plan", live: true, line: "Inventory + recovery playbook — no password vaulting." },
-  { id: "scan", level: "02", title: "Exposure scan", live: true, line: "Public-surface intel for your plan, not a credit score." },
-  { id: "team", level: "03", title: "Team run", live: false, line: "Exec campaigns unlock after household pilots clear." },
+  { id: "plan", level: "01", title: "Foundation", live: true, line: "Account map · vault · MFA · telecom & credit locks." },
+  { id: "scan", level: "02", title: "Visibility pass", live: true, line: "OSINT · breaches · stealer/paste — you choose depth." },
+  { id: "team", level: "03", title: "Home & heirs", live: false, line: "Network · minors · estate handoff — after pilots." },
 ];
 
 export function Offerings() {

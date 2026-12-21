@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 
 const DOSSIER_LINES = [
-  "$ cover dossier --demo chen_household",
-  "[LOAD] fictional asset map .......... 3 rows",
-  "[SURF] public flags ................. 2 (benign)",
-  "[LOCK] recovery chain ............... linked",
-  "[RED]  phrase rotated .............. ████████",
-  "— demo only · not your data —",
+  "$ cover dossier --tier visibility --demo",
+  "[OSINT] broker hits ................ 6 (opt-out list)",
+  "[BREACH] emails in dumps ........... 2 stale pw",
+  "[STEAL]  infostealer exposure ...... clear",
+  "[PASTE]  chatter ................... 0 matches",
+  "[PLAY]   bank callback phrase · family code word",
+  "— fictional run · your plan drives every step —",
 ];
 
 export function DemoDossier() {
@@ -81,7 +82,7 @@ export function DemoDossier() {
           border-radius: var(--radius);
           box-shadow: 0 0 48px rgba(255, 77, 166, 0.15), 0 0 80px rgba(62, 232, 200, 0.1);
         }
-        .demo-dossier__line:nth-child(5) {
+        .demo-dossier__line:nth-child(6) {
           color: var(--accent-magenta);
         }
         .demo-dossier__line:last-of-type {

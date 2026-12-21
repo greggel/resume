@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 const LINES: { text: string; delay: number; className?: string }[] = [
-  { text: "$ cover brief --household demo", delay: 0, className: "term-cmd" },
-  { text: "[INIT] consent gate .............. OK", delay: 350 },
-  { text: "[SCAN] surface ................... 2 flags", delay: 750 },
-  { text: "[LINK] recovery routes ........... 4", delay: 1150, className: "term-quest" },
-  { text: "awaiting go ▸", delay: 1600, className: "term-done" },
+  { text: "$ cover plan --tier foundation", delay: 0, className: "term-cmd" },
+  { text: "[MAP]  accounts inventoried .... 47 tagged", delay: 320 },
+  { text: "[VAULT] password mgr + MFA ....... 41/47 pass", delay: 680, className: "term-warn" },
+  { text: "[TEL]   port-out PIN · SIM lock .. set", delay: 1040 },
+  { text: "[CRED]  freezes · IRS IP PIN ..... queued", delay: 1420, className: "term-quest" },
+  { text: "[NEXT]  exposure pass (opt-in) ... ?", delay: 1880, className: "term-done" },
 ];
 
 export function TerminalTeaser() {
@@ -107,7 +108,7 @@ export function TerminalTeaser() {
           margin: 0;
           padding: 0.85rem 1rem 1rem;
           color: var(--accent-green);
-          min-height: 6.5rem;
+          min-height: 8.25rem;
         }
         .terminal__line {
           opacity: 0;
@@ -116,8 +117,11 @@ export function TerminalTeaser() {
         .terminal__line.term-cmd {
           color: var(--text-primary);
         }
-        .terminal__line.term-quest {
+        .terminal__line.term-warn {
           color: var(--accent-amber);
+        }
+        .terminal__line.term-quest {
+          color: var(--accent-cyan);
         }
         .terminal__line.term-done {
           color: var(--accent-magenta);
