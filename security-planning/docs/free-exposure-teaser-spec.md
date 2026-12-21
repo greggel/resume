@@ -4,7 +4,7 @@ Engineering mirror. **Canonical copy:** Project store `docs/cover/free-exposure-
 
 ## Summary
 
-- **Name:** **Exposure scan** (email and optionally phone).
+- **Name:** **Exposure scan** — tabs: **email · phone · username** (handle).
 - **Not** HIBP clone only — breach data + **planner next steps** + locked pilot tiers.
 - **Email:** `POST /api/exposure-scan` on cover Worker; HIBP k-anonymity server-side.
 - **Phone (v1.5):** Worker → osint2 **presence/preview only** (ignorant, no Trestle/PDL on free web).
