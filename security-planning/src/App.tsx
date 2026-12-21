@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Hero } from "./components/Hero";
 import { Offerings } from "./components/Offerings";
 import { TerminalTeaser } from "./components/TerminalTeaser";
-import { SampleReport } from "./components/SampleReport";
 import { PilotForm } from "./components/PilotForm";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -17,7 +16,7 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const parallaxOffset = Math.min(scrollY * 0.06, 40);
+  const parallaxOffset = Math.min(scrollY * 0.05, 32);
 
   return (
     <>
@@ -29,9 +28,8 @@ export default function App() {
           aria-hidden
         />
         <Hero />
-        <TerminalTeaser />
         <Offerings />
-        <SampleReport />
+        <TerminalTeaser />
         <PilotForm />
       </main>
       <SiteFooter />

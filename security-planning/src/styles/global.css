@@ -107,6 +107,79 @@ button {
   border: 0;
 }
 
+.btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  padding: 0.55rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn--ghost:hover {
+  color: var(--accent-cyan);
+  border-color: var(--border-glow);
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(62, 232, 200, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(255, 77, 166, 0.35);
+  }
+}
+
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.terminal-glitch {
+  animation: term-flicker 4s steps(1) infinite;
+}
+
+@keyframes term-flicker {
+  0%,
+  92%,
+  100% {
+    filter: none;
+    transform: none;
+  }
+  93% {
+    filter: hue-rotate(90deg);
+    transform: translateX(1px);
+  }
+  94% {
+    filter: none;
+    transform: translateX(-1px);
+  }
+  95% {
+    opacity: 0.92;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

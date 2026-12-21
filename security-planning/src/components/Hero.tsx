@@ -1,59 +1,41 @@
+import { DemoDossier } from "./DemoDossier";
+
 export function Hero() {
   return (
     <section className="section hero" aria-labelledby="hero-title">
-      <p className="section__eyebrow">Pilot season · limited slots</p>
-      <h1 id="hero-title" className="hero__title">
-        Map your exposure.
-        <br />
-        <span className="hero__accent">Play the long game.</span>
+      <h1 id="hero-title" className="hero__title glitch-text" data-text="Run your household like a heist crew.">
+        Run your household like a <span className="hero__accent">heist crew.</span>
       </h1>
-      <p className="section__lead hero__lead">
-        Household identity ops — inventory, recovery routes, annual reset. You approve every step.
-      </p>
-      <div className="hero__stats" aria-hidden>
-        <span>DIFFICULTY: real life</span>
-        <span>MODE: co-op (household)</span>
-      </div>
-      <div className="hero__actions">
-        <a href="#pilot" className="btn btn--primary">
-          Apply for pilot spot
-        </a>
-        <a href="#sample-report" className="btn btn--secondary">
-          Loot drop (sample)
-        </a>
-      </div>
+      <p className="hero__sub">Identity ops · consent-first · you hold the keys.</p>
+      <a href="#pilot" className="btn btn--primary hero__cta">
+        Roll pilot
+      </a>
+      <DemoDossier />
       <style>{`
         .hero {
-          padding-top: 4rem;
-          padding-bottom: 2rem;
+          padding-top: 2.5rem;
+          padding-bottom: 1.25rem;
         }
         .hero__title {
-          font-size: clamp(1.85rem, 5.5vw, 2.65rem);
-          max-width: 22ch;
-          margin: 0 0 1rem;
-          line-height: 1.15;
+          font-size: clamp(1.65rem, 5vw, 2.35rem);
+          max-width: 20ch;
+          margin: 0 0 0.65rem;
+          line-height: 1.12;
         }
         .hero__accent {
           color: var(--accent-cyan);
+          text-shadow: 0 0 24px rgba(62, 232, 200, 0.45);
         }
-        .hero__lead {
-          margin-bottom: 1.25rem;
-          max-width: 36ch;
-        }
-        .hero__stats {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.75rem 1.5rem;
+        .hero__sub {
+          margin: 0 0 1.35rem;
           font-family: var(--font-mono);
-          font-size: 0.68rem;
-          letter-spacing: 0.08em;
-          color: var(--text-dim);
-          margin-bottom: 1.75rem;
+          font-size: 0.78rem;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          max-width: 32ch;
         }
-        .hero__actions {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.85rem;
+        .hero__cta {
+          animation: neon-pulse 2.4s ease-in-out infinite;
         }
       `}</style>
     </section>
