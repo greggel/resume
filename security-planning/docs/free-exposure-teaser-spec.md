@@ -1,11 +1,13 @@
-# Free exposure teaser spec
+# Exposure scan (free teaser spec)
 
 Engineering mirror. **Canonical copy:** Project store `docs/cover/free-exposure-teaser-spec.md`.
 
 ## Summary
 
-- **Not** HIBP clone only — same breach data plus **planner “what to do next”** and locked pilot tiers.
-- **API:** `POST /api/exposure-briefing` on cover Worker; HIBP k-anonymity server-side.
-- **UI:** Terminal-style briefing card on SPA; CTA to pilot.
+- **Name:** **Exposure scan** (email and optionally phone).
+- **Not** HIBP clone only — breach data + **planner next steps** + locked pilot tiers.
+- **Email:** `POST /api/exposure-scan` on cover Worker; HIBP k-anonymity server-side.
+- **Phone (v1.5):** Worker → osint2 **presence/preview only** (ignorant, no Trestle/PDL on free web).
+- **UI:** Terminal briefing card; CTA to pilot.
 
 Read full spec in Project store before implementing P1+.
